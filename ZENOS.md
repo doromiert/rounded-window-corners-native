@@ -80,3 +80,19 @@ times total (one late size adjustment), with the HDR pixel assertions preserved.
 The diagnostic kernel allocation snapshot on the affected desktop recorded
 14,747,779,072 bytes in ttm_pool_alloc_page; unused pages were reclaimed without
 closing apps. Cache reclamation is diagnostic relief, not the rendering fix.
+
+
+HDR capture cache isolation (51.1-gnome50.5): a density alone no longer identifies
+cached pixels. Each buffer retains its target color state, and selection/fallback
+only use matching encodings. The existing three-buffer total limit, resize reuse,
+and FP16 promotion remain. An SDR screenshare must not overwrite linear-HDR
+pixels retained by another paint target. Actor damage still invalidates every
+target's cached pixels.
+
+The isolated native `tests/integration/hdr-capture-cache.js` exports
+`run({actor,directory,write})`, like hdr-color.js. It retains a real linear-HDR
+texture across an SDR stage capture and compares explicit flushed copies. It
+rejects blank snapshots. The .4 negative control changes 684000 channels, with
+maximum difference72/255; .5 keeps the texture byte-identical. Existing HDR
+color, fractional/animation, and bounded-allocation fixtures remain required.
+This invariant test does not claim physical Discord flicker acceptance.
