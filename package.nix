@@ -1,7 +1,7 @@
 {lib,stdenvNoCC,glib,gettext,nodejs,gjs,gtk4,libadwaita,makeWrapper,wrapGAppsHook4,gobject-introspection}:
 stdenvNoCC.mkDerivation {
   pname="gnome-shell-extension-rounded-window-corners-native";
-  version="51.1-gnome50.5";
+  version="51.1-gnome51.1";
   src=lib.cleanSource ./.;
   nativeBuildInputs=[glib gettext makeWrapper wrapGAppsHook4 gobject-introspection];
   buildInputs=[gtk4 libadwaita];
@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation {
   '';
   passthru.extensionUuid="rounded-window-corners@ztrahmet.github.io";
   meta={
-    description="Rounded corners with sharp fractional scaling for GNOME50";
+    description="Rounded corners with sharp fractional scaling for GNOME51";
     homepage="https://github.com/ztrahmet/rounded-window-corners";
     license=lib.licenses.gpl3Plus;
     platforms=lib.platforms.linux;
